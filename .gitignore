@@ -1,6 +1,6 @@
 data/
 *.log
 .DS_Store
-server
+/server
 *.local
 .env
