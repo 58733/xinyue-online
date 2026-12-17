@@ -59,6 +59,41 @@ Dockerfile 已就绪，Railway 会自动识别。需设置：
 | `DATA_DIR` | `/app/data` | 存档目录（建议挂 Volume 持久化） |
 | `TLS_CERT` / `TLS_KEY` | 留空 | 走平台 TLS 终止即可 |
 
+## 资源下载子系统（组件分工）
+
+客户端「边玩边下」的资源体系按下面分工，服务端**只做 Go 那一行**，不越界：
+
+| 组件 | 职责 | 明确不做 |
+|---|---|---|
+| **YooAsset** | 资源分包、清单解析、边玩边下、断点续传、依赖管理 | 不自己写下载队列和文件校验 |
+| **自定义 Decryptor (AES)** | 磁盘上始终密文，加载时在内存/流中解密 | 不在 C# 侧硬编码明文密钥 |
+| **Go 后端**（本仓库 `internal/asset`） | 下发版本清单、生成短时效签名下载 URL、按 Tag 返回"下一步该下什么" | 不托管大文件本体（放 R2/对象存储） |
+| **OkDownload** | 仅当 YooAsset 内置下载器不满足 Android 原生层需求时，作底层执行器注入 | 不和 YooAsset 下载队列并行跑两套 |
+
+服务端接口：
+
+```
+GET  /asset/manifest?channel=android&version=   # 版本清单 + 签名后的 manifestUrl
+GET  /asset/next?channel=&version=&tag=&done=h1,h2  # 按Tag返回待下载包(签名URL)，客户端已完成的hash过滤
+GET  /asset/channels                             # 渠道概览
+GET  /asset/key          [X-Asset-Token]          # 运行时下发AES密钥（禁止写入客户端源码）
+POST /asset/reload       [X-Asset-Token]          # 热更新版本清单
+```
+
+环境变量：
+
+| 变量 | 说明 |
+|---|---|
+| `ASSET_CONFIG_DIR` | 资源元数据目录（默认 `./config/asset`） |
+| `ASSET_SIGN_SECRET` | 短时效签名密钥（生产必填） |
+| `ASSET_CDN_BASE` | 对象存储公网域名（如 R2 自定义域） |
+| `ASSET_AES_KEY` | 资源包 AES 密钥（hex，服务端持有） |
+| `ASSET_API_TOKEN` | `/asset/key`、`/asset/reload` 鉴权 token |
+| `R2_ENDPOINT`/`R2_BUCKET`/`R2_ACCESS_KEY`/`R2_SECRET_KEY` | 配了则用 AWS SigV4 预签名直连 R2，服务端不转发字节 |
+
+`config/asset/versions.json` 只描述"资源在对象存储的哪个 key、大小、hash、属于哪个 Tag"，**不含资源本体**。
+构建侧用 YooAsset 打出清单与 `.bundle` 后上传 R2，再更新此文件即可。
+
 ## 管理网站插口（下一步）
 
 `/admin/*` 已提供只读 JSON API：健康、统计、账号、模板列表、配置查看、回包预览、请求日志、`/admin/reload`。

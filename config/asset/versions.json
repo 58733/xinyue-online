@@ -1,0 +1,35 @@
+{
+  "_readme": "资源分发元数据索引。只描述'有哪些资源、在对象存储的哪个key、hash/大小'，不含资源本体。构建侧用 YooAsset 打出清单与 bundle 后上传 R2，再更新本文件。客户端按 Tag 分批下载。",
+  "channels": {
+    "android": {
+      "latest": "1.5.300-1",
+      "versions": {
+        "1.5.300-1": {
+          "version": "1.5.300-1",
+          "manifestPath": "manifest/android/PackageManifest_1.5.300-1.json",
+          "manifestHash": "PLACEHOLDER_MANIFEST_SHA256",
+          "tags": ["base", "ui", "character", "story", "audio"],
+          "packages": {
+            "base": [
+              { "path": "bundles/android/1.5.300/base/core.bundle", "size": 10485760, "hash": "PLACEHOLDER_HASH_001", "tag": "base" },
+              { "path": "bundles/android/1.5.300/base/config.bundle", "size": 2097152, "hash": "PLACEHOLDER_HASH_002", "tag": "base" }
+            ],
+            "ui": [
+              { "path": "bundles/android/1.5.300/ui/atlas_common.bundle", "size": 8388608, "hash": "PLACEHOLDER_HASH_003", "tag": "ui" }
+            ],
+            "character": [
+              { "path": "bundles/android/1.5.300/character/roles_01.bundle", "size": 52428800, "hash": "PLACEHOLDER_HASH_004", "tag": "character" },
+              { "path": "bundles/android/1.5.300/character/spine_01.bundle", "size": 31457280, "hash": "PLACEHOLDER_HASH_005", "tag": "character" }
+            ],
+            "story": [
+              { "path": "bundles/android/1.5.300/story/chapter0.bundle", "size": 15728640, "hash": "PLACEHOLDER_HASH_006", "tag": "story" }
+            ],
+            "audio": [
+              { "path": "bundles/android/1.5.300/audio/voice_cn.bundle", "size": 104857600, "hash": "PLACEHOLDER_HASH_007", "tag": "audio" }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
