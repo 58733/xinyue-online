@@ -1,0 +1,9 @@
+{
+  "errorCode": 0,
+  "errorMsg": "",
+  "regions": [{"regionId":"p42-official","name":"新月同行-官方1区","regionIndex":0,"namespace":"p42","host":"https://p42-common.firewick.net","gameProxyUrl":"https://p42-common.firewick.net","isNew":false,"status":1}],
+  "data": [{"regionId":"p42-official","name":"新月同行-官方1区","regionIndex":0,"namespace":"p42","host":"https://p42-common.firewick.net","gameProxyUrl":"https://p42-common.firewick.net","isNew":false,"status":1}],
+  "list": [{"regionId":"p42-official","name":"新月同行-官方1区","regionIndex":0,"namespace":"p42","host":"https://p42-common.firewick.net","gameProxyUrl":"https://p42-common.firewick.net","isNew":false,"status":1}],
+  "regionList": [{"regionId":"p42-official","name":"新月同行-官方1区","regionIndex":0,"namespace":"p42","host":"https://p42-common.firewick.net","gameProxyUrl":"https://p42-common.firewick.net","isNew":false,"status":1}],
+  "regionInfoList": [{"regionId":"p42-official","name":"新月同行-官方1区","regionIndex":0,"namespace":"p42","host":"https://p42-common.firewick.net","gameProxyUrl":"https://p42-common.firewick.net","isNew":false,"status":1}]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "filePath": "AssetBundles/14/dlc_1918058514.ab",
+    "md5": "0d5a3bf25894042ae62e7ecca7e9d057",
+    "size": 19834
+  },
+  {
+    "filePath": "AssetBundles/81/dlc_2908792481.ab",
+    "md5": "9a8b250f09fa33229f64119fe720e995",
+    "size": 642328
+  },
+  {
+    "filePath": "RawBytes/Audio1/GeneratedSoundBanks/PCK/a_amb_bg174.pck",
+    "md5": "72b2f84b017ee1a076001c148ecf938e",
+    "size": 488180
+  },
+  {
+    "filePath": "RawBytes/Audio1/GeneratedSoundBanks/PCK/m_rgl_MiniGame130_n.pck",
+    "md5": "b16124afccc48ab13ecf298834ae375a",
+    "size": 3075045
+  },
+  {
+    "filePath": "RawBytes/Audio1/GeneratedSoundBanks/a_amb_bg174.bnk",
+    "md5": "d564e6bd90a08aefd5565c47f79cb651",
+    "size": 254
+  },
+  {
+    "filePath": "RawBytes/Audio1/GeneratedSoundBanks/m_rgl_MiniGame130_n.bnk",
+    "md5": "20812a936f1d53f10ed63d62727f1b10",
+    "size": 1070
+  }
+]

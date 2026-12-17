@@ -1,0 +1,1 @@
+{"code":"0","msg":"RESP_OK","msgId":"getRegionInfoByIndex","msgContent":"{\"errorCode\":0,\"errorMsg\":\"\",\"regionInfo\":{\"regionId\":\"p42-official\",\"name\":\"新月同行-官方1区\",\"regionIndex\":0,\"namespace\":\"p42\",\"gameProxyUrl\":\"127.0.0.1:16667\",\"host\":\"127.0.0.1:16667\"}}"}

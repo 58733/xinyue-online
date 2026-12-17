@@ -1,0 +1,437 @@
+[
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_amb_Common.pck",
+    "md5": "4a9ebbd28331da9d10a3c936be8d459e",
+    "size": 2840512
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_1004XX.pck",
+    "md5": "ea5e1b4f832a4b48e6401c1bb701e537",
+    "size": 3439610
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100501.pck",
+    "md5": "066db2b65d695f42b24d2b8310a8824c",
+    "size": 516081
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100502.pck",
+    "md5": "d386ac7a56ae0872096c047d51aaccfe",
+    "size": 688882
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100503.pck",
+    "md5": "c97f63364b8e60b5f5b1c8428336c0b1",
+    "size": 1323559
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100505.pck",
+    "md5": "0e46339294e212dd360aa5fc4a52ee1f",
+    "size": 1503822
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100506.pck",
+    "md5": "5d2a7695a476f54fe29632c124da8fa7",
+    "size": 513721
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100507.pck",
+    "md5": "1c582e3099fd288232bc3455e744c418",
+    "size": 586885
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100508.pck",
+    "md5": "5da6940d1d68dee86d09e3cc44266795",
+    "size": 1091292
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100509.pck",
+    "md5": "30e25dbf78be18a6f78022860e5ddd45",
+    "size": 366713
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/a_room_100510.pck",
+    "md5": "8f2a1b3da8b287461ae05e61c1a5fb59",
+    "size": 1179688
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/m_com_WeiHai_n.pck",
+    "md5": "4a3c859d20af0b676e40f0ba6cc3d1a0",
+    "size": 5839516
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/m_rgl_Lobby140_n.pck",
+    "md5": "f4dadc57a7f49257f4d7eca6e5314219",
+    "size": 2744751
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/m_rgl_Lobby_n.pck",
+    "md5": "1c7bece583699fce997cea7df66919c0",
+    "size": 3990653
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/PCK/m_rgl_MoonC02_n.pck",
+    "md5": "75e2c48e2907eb0c6093a0f4ca788c98",
+    "size": 4443913
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_act_Common.bnk",
+    "md5": "148ea78d01aa81305542cc9a8dbcdd40",
+    "size": 638219
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_amb_Common.bnk",
+    "md5": "26cf04db06649c9ac9f987f4164e19ae",
+    "size": 1250
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_ani_10001.bnk",
+    "md5": "898ff72e6a5ca06bb526d2c980f09917",
+    "size": 10340128
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_ani_CanwangAppear_mp4.bnk",
+    "md5": "1b012c106e1d8423d1279ec78b604e33",
+    "size": 1485500
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_ani_HuochetouBattle_mp4.bnk",
+    "md5": "a1e8574bb4835af60069d9da3534be14",
+    "size": 4589635
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_ani_SubwaytotheMoon_mp4.bnk",
+    "md5": "26cf68ca149d788d0de95a932b72fa3f",
+    "size": 359659
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_1004XX.bnk",
+    "md5": "b6336abf24fab95e62a1b1a73cf5b469",
+    "size": 2406
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100501.bnk",
+    "md5": "baaa2661bca81f9161e12f895e27db79",
+    "size": 457
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100502.bnk",
+    "md5": "7e5e3d111df7542dbea311c864d2a439",
+    "size": 457
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100503.bnk",
+    "md5": "16c7c1d4c59b14429ece69ae1fb090a9",
+    "size": 865
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100505.bnk",
+    "md5": "16c1a29102ed37139c019975a79d5559",
+    "size": 1355
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100506.bnk",
+    "md5": "b9201c8d25e9a453dfff8caeb2d9ea46",
+    "size": 408
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100507.bnk",
+    "md5": "3cd3c2ddd98301ac2d580bf32c99846f",
+    "size": 462
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100508.bnk",
+    "md5": "683f91c584c532c76273f4a258f7b220",
+    "size": 1208
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100509.bnk",
+    "md5": "87801f4c87e87b7b9091c71f51d877c9",
+    "size": 254
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_room_100510.bnk",
+    "md5": "5bc478711c98c7f447dad59e644d7b39",
+    "size": 618
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_spn_DDSAgent.bnk",
+    "md5": "17f8acc18e68ad6a859e6f84beb99561",
+    "size": 271316
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_spn_Player.bnk",
+    "md5": "e1602e1efc53247276f46316f8313c86",
+    "size": 2032137
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_spn_mei.bnk",
+    "md5": "450cefa30710d0642a5d87521a285c99",
+    "size": 1115742
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_spn_mingshuang.bnk",
+    "md5": "afdbc85ca25820d284967dcd9fe5c451",
+    "size": 654736
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_spn_qianqiu.bnk",
+    "md5": "8d3783383356498a7816a77187df4068",
+    "size": 1530699
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_spn_xingliang.bnk",
+    "md5": "56b21bb5c8ea3187549d87fd107429c7",
+    "size": 1157664
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_spn_yiwan.bnk",
+    "md5": "c29ca4cf58f7b9c190da927e58776468",
+    "size": 707883
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/a_spn_zhongyuan.bnk",
+    "md5": "61b2303102ffa2645c4492d8a6fbe998",
+    "size": 823486
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/avg.bnk",
+    "md5": "7cb9cc0faa68b456a2c163dba8f6574a",
+    "size": 250
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/battle_base.bnk",
+    "md5": "fcafb1684eb0472c46def6e5dc25a55c",
+    "size": 935092
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/e_10001.bnk",
+    "md5": "1b057182e248a16486c33eae8e30877b",
+    "size": 2429234
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/e_10002.bnk",
+    "md5": "c77b5f7cfa4ce6b7f87f1e135fbdce9f",
+    "size": 5152875
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/e_10003.bnk",
+    "md5": "b452d397fa38520e1665c679f6ce9ffe",
+    "size": 319840
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/e_10047.bnk",
+    "md5": "6ed7b07e9fe55d915189af5c066c5095",
+    "size": 1080663
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/global_base.bnk",
+    "md5": "1906559d6bfef78042bca8c00bc640d6",
+    "size": 940218
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/m_com_WeiHai_n.bnk",
+    "md5": "cc0b6bb43906009a35e4c552d081b5a4",
+    "size": 2456
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/m_rgl_Lobby140_n.bnk",
+    "md5": "7a6f1500babacc788f2179d6cc38d806",
+    "size": 892
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/m_rgl_Lobby_n.bnk",
+    "md5": "29f84ce42cebe23ddf0231b43befcf46",
+    "size": 1338
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/m_rgl_MoonC02_n.bnk",
+    "md5": "b266d9936287faf685d37a1b4c87a914",
+    "size": 1842
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/p_1006.bnk",
+    "md5": "dab470b577394ac23824cd110bbcbbab",
+    "size": 1675377
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/p_1007.bnk",
+    "md5": "0bd0e0d8b19903ee61e9ef893c081c5a",
+    "size": 997152
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/p_1008.bnk",
+    "md5": "f8d072739153fbc79b20fa210d124c23",
+    "size": 1500039
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/p_1009.bnk",
+    "md5": "8a04b94f69fae2fc5fda4b094b6e79e4",
+    "size": 1837959
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/p_l2d_Common.bnk",
+    "md5": "1285aadc987e86143e35325269b86f73",
+    "size": 929393
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/p_l2d_System.bnk",
+    "md5": "0402c816080f38c7558753e183fa4fba",
+    "size": 284366
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_bat_10001.bnk",
+    "md5": "48465c40f2ed71dc5f0c7c6a1487c592",
+    "size": 1079392
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_bat_1006.bnk",
+    "md5": "a7b7a7dff98bf3bad4fcd4f0ad5358ef",
+    "size": 582839
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_bat_1007.bnk",
+    "md5": "9a40c6826f0266b6655e39864b5c0169",
+    "size": 389521
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_bat_1008.bnk",
+    "md5": "b441504b15b45caa4e243515903f8ac0",
+    "size": 342674
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_bat_1009.bnk",
+    "md5": "4e2ce491759422526c599fd72a198510",
+    "size": 245122
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000101001.bnk",
+    "md5": "f8f2694da9bf5a1208391d9e84aa23c4",
+    "size": 957451
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000101002.bnk",
+    "md5": "c61081030a22b4ed242bc5e7c40757d2",
+    "size": 1022407
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000102002.bnk",
+    "md5": "1729141956498cb5f389b45480e8b68d",
+    "size": 488480
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000102003.bnk",
+    "md5": "bfb187e625b13477654c89416d4c7825",
+    "size": 545404
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000103001.bnk",
+    "md5": "92a471d545b61140347d196b2c98c7aa",
+    "size": 31482
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000103002.bnk",
+    "md5": "8e9c320372bdb2575cca812cddad36bd",
+    "size": 211395
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000103003.bnk",
+    "md5": "25447788c717b786a14dcaa6507c5163",
+    "size": 375388
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000104002.bnk",
+    "md5": "4d167a3de63b140a2ba7e30ec08f683f",
+    "size": 1480497
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000105001.bnk",
+    "md5": "02c54dbf6c2da84f4bfb2b2d3478177f",
+    "size": 1743238
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000105004.bnk",
+    "md5": "bf6d2a698b3b76b91ddc01b1942591c3",
+    "size": 9258
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000106001.bnk",
+    "md5": "0fe3569108a99b4a859a2ac479b546b0",
+    "size": 3058971
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000107001.bnk",
+    "md5": "170a774567c55fccd76bbd2b9cb7df32",
+    "size": 2001312
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000108001.bnk",
+    "md5": "48712e93126a17ea402e254c556b0b97",
+    "size": 3028125
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000108002.bnk",
+    "md5": "d34d106a1ad15024845ca960d076b84e",
+    "size": 316158
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000109001.bnk",
+    "md5": "192c7aed615b68be74c5aa8930c7d81f",
+    "size": 106518
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000109002.bnk",
+    "md5": "82e5d776f7e37af10d6b78409e67252d",
+    "size": 39732
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000110001.bnk",
+    "md5": "baf6da1db9b7d35e035eaaae26fba5ff",
+    "size": 3023554
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_maze_1000110002.bnk",
+    "md5": "5672cff6950274d003f0081036a4e8f5",
+    "size": 747863
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_sys_1006.bnk",
+    "md5": "4365122dd01c6108a5459c332c77f4ee",
+    "size": 2097068
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_sys_1007.bnk",
+    "md5": "fbec522b7dec957b1e1d0fa14b3026bc",
+    "size": 1716974
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_sys_1008.bnk",
+    "md5": "c21f923f92ab8f28a7bb58f4639295a8",
+    "size": 1720573
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_sys_1009.bnk",
+    "md5": "37099486fc29dd5cdc629c3667ca2b2e",
+    "size": 1469788
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_sys_g001.bnk",
+    "md5": "d04fc06a177d285c497016790c8db15b",
+    "size": 600598
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_sys_g003.bnk",
+    "md5": "661cb85ce300068358176e0b2d22f524",
+    "size": 193972
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_sys_g004.bnk",
+    "md5": "0fe5f075e2b126656430bb06168594c6",
+    "size": 330602
+  },
+  {
+    "filePath": "RawBytes/Audio0/GeneratedSoundBanks/v_sys_g005.bnk",
+    "md5": "ab08bd1d5815c085bf9066e1b70a70fb",
+    "size": 228571
+  }
+]

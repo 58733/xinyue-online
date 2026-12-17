@@ -1,0 +1,5 @@
+{
+  "_comment": "活动关卡行为开关（mockgo 每次请求读取，改完即时生效，不用重启 mock）。",
+  "_fieldStageSnapshot": "true = 对 Cfg_StageData.type==2(Field/Maze 剧情关) 在 stageInfo.f3 发 mazeSnapshot{id:\"0\",mazeId:formationId}。缺这个字段时客户端 MazeController:OnEnterScene 会打「检查前后端关卡配置是否统一」并中止(进剧情立刻退出)。设为 false 则退回旧行为(发 battleContent)。",
+  "fieldStageSnapshot": true
+}

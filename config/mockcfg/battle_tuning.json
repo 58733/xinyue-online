@@ -1,0 +1,25 @@
+{
+  "_comment": "战斗替身数值。mock 按玩家真实编队生成角色、按玩家真实点击回放技能（battleteam.go）。此文件可选，改动后【不需要重启 mock】——每次请求都会检查 mtime+size 并热重载。",
+  "_purpose": "★ 现在的默认策略：所有会『卡剧情』的战斗（迷宫 EnterFight、活动剧情里的战斗关卡、城市事件战斗）都用下面 plot* 那套『能打赢』的数值——因为打不赢剧情就永远推进不下去。",
+  "enemyId": 410010101,
+  "enemyPos": 21,
+  "enemyHp": 999999999,
+  "selfHp": 999999,
+  "enemySpd": 1,
+  "_damage": "sandbox（纯看演出）用的伤害表，按技能序号 1=普攻 2=技能 3=大招",
+  "damage": [1200, 2400, 3600],
+  "_skillBase": "我方角色技能 id 规则：roleId*skillBase + 序号（仅在 skill_map.json 里查不到该角色时使用）",
+  "skillBase": 100,
+  "_enemySkills": "Cfg_MstData[410010101 地铁日报].Skill，必须写真实值",
+  "enemySkills": [10087101, 10087102],
+
+  "_plotComment": "★ 剧情/关卡战斗（会卡剧情，必须能赢）：普攻25000+技能30000=55000 < 60000，再补大招40000 即获胜 —— 正好看完普攻/技能/大招三个动画后结算胜利。",
+  "plotEnemyHp": 60000,
+  "plotDamage": [25000, 30000, 40000],
+
+  "_stageFightMode": "关卡战斗走哪套数值：\"plot\"(默认)=用 plotEnemyHp/plotDamage 能打赢；\"sandbox\"=用 enemyHp/damage 打不死（只想在关卡里无限看技能动画时用）",
+  "stageFightMode": "plot",
+
+  "_forceWinAfter": "★ 兜底：我方操作满 N 次就直接判我方胜利（不管敌人还剩多少血）。默认 3。设成 0 关闭。作用：即使数值配错了、敌人血太厚，剧情也不会被卡死。",
+  "forceWinAfter": 3
+}
