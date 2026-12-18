@@ -26,6 +26,7 @@ import (
 	"xinyue-online/internal/game"
 	"xinyue-online/internal/portal"
 	"xinyue-online/internal/state"
+	"xinyue-online/internal/web"
 )
 
 func env(key, def string) string {
@@ -106,9 +107,21 @@ func main() {
 		gameAddr = ":" + p
 	}
 
+	// 前端静态站点与 API 同域：已知 API 前缀透传给后端，其余走静态文件/SPA fallback。
+	// 未配置 WEB_DIR 时保持纯 API 行为（老部署/独立管理端不受影响）。
+	var rootHandler http.Handler = gameSrv.Mux()
+	if webDir := env("WEB_DIR", ""); webDir != "" {
+		if _, err := os.Stat(filepath.Join(webDir, "index.html")); err == nil {
+			rootHandler = web.Handler(gameSrv.Mux(), webDir)
+			log.Printf("[web] 静态站点已挂载: %s", webDir)
+		} else {
+			log.Printf("[web] WEB_DIR=%s 无 index.html，跳过静态站点挂载", webDir)
+		}
+	}
+
 	httpServer := &http.Server{
 		Addr:              gameAddr,
-		Handler:           gameSrv.Mux(),
+		Handler:           rootHandler,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 

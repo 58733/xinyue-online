@@ -12,4 +12,5 @@ client/app/build/intermediates/
 client/app/build/generated/
 client/app/build/tmp/
 client/app/build/kotlin/
+client/app/build/outputs/
 client/build/
