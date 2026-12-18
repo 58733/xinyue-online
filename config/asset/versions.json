@@ -1,31 +1,210 @@
 {
-  "_readme": "资源分发元数据索引。只描述'有哪些资源、在对象存储的哪个key、hash/大小'，不含资源本体。构建侧用 YooAsset 打出清单与 bundle 后上传 R2，再更新本文件。客户端按 Tag 分批下载。",
+  "_readme": "资源分发索引：真实资源本体在对象存储，path 为对象 key；hash/sha256 为真实值。",
   "channels": {
     "android": {
       "latest": "1.5.300-1",
       "versions": {
         "1.5.300-1": {
           "version": "1.5.300-1",
-          "manifestPath": "manifest/android/PackageManifest_1.5.300-1.json",
-          "manifestHash": "PLACEHOLDER_MANIFEST_SHA256",
-          "tags": ["base", "ui", "character", "story", "audio"],
+          "manifestPath": "manifest.json",
+          "manifestHash": "fe7c49531a557be1e6331c4b8adb9847beabd5bd46359b5d827184f824a5bfc1",
+          "tags": [
+            "base",
+            "ui",
+            "character",
+            "story",
+            "audio"
+          ],
           "packages": {
             "base": [
-              { "path": "bundles/android/1.5.300/base/core.bundle", "size": 10485760, "hash": "PLACEHOLDER_HASH_001", "tag": "base" },
-              { "path": "bundles/android/1.5.300/base/config.bundle", "size": 2097152, "hash": "PLACEHOLDER_HASH_002", "tag": "base" }
+              {
+                "path": "bundles/base/dlc_1124147400.ab",
+                "size": 11991,
+                "hash": "3e1e7f734cc14ba699a64a44cfaaf3ee8d0ffe142efdfb170de9f3d2ced01ce1",
+                "tag": "base"
+              },
+              {
+                "path": "bundles/base/dlc_1124204100.ab",
+                "size": 13943,
+                "hash": "c4f7065f59198eb216a87a65a6994fcf21543eeac576d23fe6f2a0d4014bc09c",
+                "tag": "base"
+              },
+              {
+                "path": "bundles/base/dlc_1200766900.ab",
+                "size": 23577,
+                "hash": "8046fef8a0e1e68267ef60205e844e08a7a32b453b2354bdb3a4650b099c0dc8",
+                "tag": "base"
+              },
+              {
+                "path": "bundles/base/dlc_1268224400.ab",
+                "size": 32181,
+                "hash": "6ab8088a218d49c5201e0ab54c0e5cf9fa2e55b1f1e3065c02708355b55da42d",
+                "tag": "base"
+              },
+              {
+                "path": "bundles/base/dlc_1339100300.ab",
+                "size": 5060,
+                "hash": "a3e001580dc66ac67c8456428fc14f6b20e79725efaef3ad6f741ac3dd0300e4",
+                "tag": "base"
+              },
+              {
+                "path": "bundles/base/dlc_1393036700.ab",
+                "size": 27620,
+                "hash": "ace55bd2350e26e08856c9032975a9956f27d4ebfc3ada8200b22e2ea3b2a991",
+                "tag": "base"
+              }
             ],
             "ui": [
-              { "path": "bundles/android/1.5.300/ui/atlas_common.bundle", "size": 8388608, "hash": "PLACEHOLDER_HASH_003", "tag": "ui" }
+              {
+                "path": "bundles/ui/dlc_1124169502.ab",
+                "size": 13807,
+                "hash": "aa997ea5dfcbcfa7c4de0e73bfea2ca33ca2862e66e72986228b5011f012537e",
+                "tag": "ui"
+              },
+              {
+                "path": "bundles/ui/dlc_1124265602.ab",
+                "size": 13643,
+                "hash": "e97aeb80798e1e082a7a5e14b1b9253e4d6de9903e06769edcc7ab6a068293e4",
+                "tag": "ui"
+              },
+              {
+                "path": "bundles/ui/dlc_1124322302.ab",
+                "size": 14228,
+                "hash": "d05347e107338b48ecb385ece4f48724fe92998d2a3265e6dd529de3bb2aedee",
+                "tag": "ui"
+              },
+              {
+                "path": "bundles/ui/dlc_1339100302.ab",
+                "size": 5165,
+                "hash": "a1754dbb30cdbb2f05f67ab34283a817a998fc453a1e1a808bb4a5d0e46cbc66",
+                "tag": "ui"
+              },
+              {
+                "path": "bundles/ui/dlc_1354886002.ab",
+                "size": 6482,
+                "hash": "9fece5be136cc71f4be0f582abef974c48b32f4f2a65e03f3ddc53c45cefe3fa",
+                "tag": "ui"
+              },
+              {
+                "path": "bundles/ui/dlc_1393036702.ab",
+                "size": 33872,
+                "hash": "8c40bd2c144af1b7e06109ea777204be4a2955225cff658262ad517ba77b317c",
+                "tag": "ui"
+              }
             ],
             "character": [
-              { "path": "bundles/android/1.5.300/character/roles_01.bundle", "size": 52428800, "hash": "PLACEHOLDER_HASH_004", "tag": "character" },
-              { "path": "bundles/android/1.5.300/character/spine_01.bundle", "size": 31457280, "hash": "PLACEHOLDER_HASH_005", "tag": "character" }
+              {
+                "path": "bundles/character/dlc_1124112804.ab",
+                "size": 13794,
+                "hash": "b34e332b528ddbdcc7658b1573d742a42a3c0902d7e3fb4764cbecc832f7e994",
+                "tag": "character"
+              },
+              {
+                "path": "bundles/character/dlc_1339100304.ab",
+                "size": 5026,
+                "hash": "8405fe4774014b4bde4221b18784379f243135eafb223470fb89a65019620db6",
+                "tag": "character"
+              },
+              {
+                "path": "bundles/character/dlc_1354884204.ab",
+                "size": 10748,
+                "hash": "543564c6884da258662c81244c7b8afb8d9c0bf2b8fe10f0c982123647b8535d",
+                "tag": "character"
+              },
+              {
+                "path": "bundles/character/dlc_1407188004.ab",
+                "size": 4706,
+                "hash": "128957639ca0cc080cb5f44b10c875ac23be28aa80ed0e4f80a6c4a789eadfbb",
+                "tag": "character"
+              },
+              {
+                "path": "bundles/character/dlc_1407188904.ab",
+                "size": 4744,
+                "hash": "28f1ab967d5a7909eaca5e25ae051396b8b51226630a797d163861e07d80c3fa",
+                "tag": "character"
+              },
+              {
+                "path": "bundles/character/dlc_1521949004.ab",
+                "size": 7326,
+                "hash": "9a5fe2b8130aa9e4ad0c114b93b991bc7936eb6fbcc038c26f9e37531a8fab37",
+                "tag": "character"
+              }
             ],
             "story": [
-              { "path": "bundles/android/1.5.300/story/chapter0.bundle", "size": 15728640, "hash": "PLACEHOLDER_HASH_006", "tag": "story" }
+              {
+                "path": "bundles/story/1612561607.ab",
+                "size": 31985,
+                "hash": "b5acfe9210e5fba9637be7e098f0d2887accd43961bd2842e3e7209154445918",
+                "tag": "story"
+              },
+              {
+                "path": "bundles/story/dlc_103641807.ab",
+                "size": 122356,
+                "hash": "53b87d36f5cd80af9810f9d64589d19c34b7b3e86bacd421ebcfb3b89a4151ac",
+                "tag": "story"
+              },
+              {
+                "path": "bundles/story/dlc_1124174307.ab",
+                "size": 12800,
+                "hash": "ae1a754e6c46c97af46b90c581f25233fd184f9139b5214798f156a2483d2fa0",
+                "tag": "story"
+              },
+              {
+                "path": "bundles/story/dlc_1124231007.ab",
+                "size": 13716,
+                "hash": "5deae40241035dc472af849581b96f38ed74173cc26e75346312540edd0d825f",
+                "tag": "story"
+              },
+              {
+                "path": "bundles/story/dlc_1200766807.ab",
+                "size": 23451,
+                "hash": "de3a43bff700ee6eb636915b24567db8dfbbe61d1e733690a8bcf3f6db3d8f45",
+                "tag": "story"
+              },
+              {
+                "path": "bundles/story/dlc_1407188007.ab",
+                "size": 4749,
+                "hash": "ce9a4e6a7a39f4a693ca1636deffe9842eb1384b60070f971cd11461663daa11",
+                "tag": "story"
+              }
             ],
             "audio": [
-              { "path": "bundles/android/1.5.300/audio/voice_cn.bundle", "size": 104857600, "hash": "PLACEHOLDER_HASH_007", "tag": "audio" }
+              {
+                "path": "bundles/audio/3377157309.ab",
+                "size": 34289,
+                "hash": "915e8d04072579fa319a4c85d8d7636039fa393a39bb2cb16925c4efc19f039f",
+                "tag": "audio"
+              },
+              {
+                "path": "bundles/audio/dlc_103641809.ab",
+                "size": 125072,
+                "hash": "457f6cf4d6fc01cb80538a062d9965ca0fddadba57c03fa716b5b57cf10fdc97",
+                "tag": "audio"
+              },
+              {
+                "path": "bundles/audio/dlc_1061538109.ab",
+                "size": 4626,
+                "hash": "1d6a0f42094bbdd08a5210c4f9eee6603fa7db944c64b5202f5166ccbe341341",
+                "tag": "audio"
+              },
+              {
+                "path": "bundles/audio/dlc_1124117609.ab",
+                "size": 13618,
+                "hash": "c1c004952b473b801ce0039b231aea580277a7813d3020ddbacc10af8cf16d27",
+                "tag": "audio"
+              },
+              {
+                "path": "bundles/audio/dlc_12381909.ab",
+                "size": 227472,
+                "hash": "443937a0bb971e54877a6efab64825919a9f0aa8f050fffe105af11b109480df",
+                "tag": "audio"
+              },
+              {
+                "path": "bundles/audio/dlc_1268194609.ab",
+                "size": 31241,
+                "hash": "e27b1a04c40085943a807dc6c08d969335284a1da20bbf3d9cba14bc7faa3242",
+                "tag": "audio"
+              }
             ]
           }
         }

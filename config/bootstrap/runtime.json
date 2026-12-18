@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "server_base": "{ORIGIN}",
+  "asset_cdn_base": "{ORIGIN}/assets",
+  "admin_base": "{ORIGIN}/admin",
+  "game_package": "com.firewick.p42offline",
+  "asset_tags": ["base", "ui", "character", "story", "audio"],
+  "servers": [
+    {"id": "s1", "name": "新月一区 · 初鸣", "capacity": 500, "status": "open"},
+    {"id": "s2", "name": "新月二区 · 潮涌", "capacity": 500, "status": "open"},
+    {"id": "s3", "name": "新月三区 · 长明", "capacity": 500, "status": "open"}
+  ],
+  "features": {
+    "all_activities_open": true,
+    "skip_tutorial": true
+  },
+  "notice": "欢迎回到新月同行。全部活动已开放，新手教程默认跳过。",
+  "maintenance": false,
+  "maintenance_note": "",
+  "force_update": false,
+  "min_version": "1.5.300-1",
+  "update_url": "",
+  "ttl_sec": 300,
+  "updated_at": "2026-12-17T00:00:00Z"
+}

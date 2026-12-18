@@ -16,12 +16,15 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"syscall"
 	"time"
 
 	"xinyue-online/internal/admin"
 	"xinyue-online/internal/asset"
+	"xinyue-online/internal/bootstrap"
 	"xinyue-online/internal/game"
+	"xinyue-online/internal/portal"
 	"xinyue-online/internal/state"
 )
 
@@ -49,7 +52,37 @@ func main() {
 		TLSKey:    env("TLS_KEY", ""),
 	})
 
-	// 3) 管理后台 API（管理网站插口）。挂到游戏服的 /admin 下，Railway 单端口即可用。
+	// 3) 账号认证（统一）：游戏原生客户端的 /auth/* 与网页商城的 /portal/*
+	//    共用同一张账号表 portal.json + 同一套 token（PORTAL_SECRET 签发）。
+	//    游戏里注册的账号可直接登录商城，token 互通。见 internal/portal/auth_compat.go。
+	//    旧 auth 包保留作历史兼容，但不再单独注册路由，避免账号库分裂。
+
+	// 3.5) 启动引导配置（免重装热接入）：APK 只写死引导域名，其余由服务端下发。
+	//      后台改 runtime.json 或 POST /admin/bootstrap 后，客户端下次启动即生效。
+	bootSvc := bootstrap.New(
+		filepath.Join(env("DATA_DIR", "./data"), "runtime_bootstrap.json"),
+		env("BOOTSTRAP_SEED", "./config/bootstrap/runtime.json"),
+		env("ADMIN_TOKEN", ""),
+	)
+	bootSvc.Register(gameSrv.Mux())
+
+	// 3.6) 运营平台：双角色登录 / 玩家商城签到 / 管理员发放与配置（Go 后端承载）。
+	portalSvc := portal.New(portal.NewPortalStore(env("DATA_DIR", "./data")), env("PORTAL_SECRET", ""))
+	portalSvc.SetAdminToken(env("ADMIN_TOKEN", ""))
+	// 区服定义从 bootstrap 注入：后台改 runtime.json 的 servers 即热生效。
+	portalSvc.SetServerProvider(func() []portal.ServerDef {
+		out := make([]portal.ServerDef, 0)
+		for _, d := range bootSvc.Raw().Servers {
+			out = append(out, portal.ServerDef{ID: d.ID, Name: d.Name, Capacity: d.Capacity, Status: d.Status})
+		}
+		if len(out) == 0 {
+			out = append(out, portal.ServerDef{ID: "s1", Name: "新月一区", Capacity: 500, Status: "open"})
+		}
+		return out
+	})
+	portalSvc.Register(gameSrv.Mux())
+
+	// 4) 管理后台 API（管理网站插口）。挂到游戏服的 /admin 下，Railway 单端口即可用。
 	admin.Register(gameSrv.Mux(), store, gameSrv)
 
 	// 4) 资源分发服务：版本清单 / 短时效签名 URL / 按 Tag 调度。
@@ -85,6 +118,8 @@ func main() {
 		mux := http.NewServeMux()
 		admin.Register(mux, store, gameSrv)
 		asset.Register(mux, assetSvc)
+		bootSvc.Register(mux)
+		portalSvc.Register(mux)
 		adminServer = &http.Server{Addr: a, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
 		go func() {
 			log.Printf("[admin] 独立管理端口监听 %s", a)

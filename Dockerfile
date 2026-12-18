@@ -13,7 +13,8 @@ WORKDIR /app
 COPY --from=build /out/server /app/server
 COPY config/mockcfg /app/config/mockcfg
 COPY config/asset /app/config/asset
-ENV GAME_ADDR=:8080 MOCKCFG_DIR=/app/config/mockcfg ASSET_CONFIG_DIR=/app/config/asset DATA_DIR=/app/data
+COPY config/bootstrap /app/config/bootstrap
+ENV GAME_ADDR=:8080 MOCKCFG_DIR=/app/config/mockcfg ASSET_CONFIG_DIR=/app/config/asset DATA_DIR=/app/data BOOTSTRAP_SEED=/app/config/bootstrap/runtime.json
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
   CMD wget -qO- http://127.0.0.1:8080/healthz || exit 1

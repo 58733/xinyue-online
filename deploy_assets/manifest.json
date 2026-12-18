@@ -1,0 +1,226 @@
+{
+  "version": "1.5.300-1",
+  "note": "从官方 First.zip 抽取的真实 AssetBundle，sha256/md5/size 均为真实值",
+  "tags": {
+    "base": [
+      {
+        "path": "bundles/base/dlc_1124147400.ab",
+        "size": 11991,
+        "sha256": "3e1e7f734cc14ba699a64a44cfaaf3ee8d0ffe142efdfb170de9f3d2ced01ce1",
+        "md5": "00bb3c7687eaa19699d15872f23a06c5",
+        "url": "bundles/base/dlc_1124147400.ab"
+      },
+      {
+        "path": "bundles/base/dlc_1124204100.ab",
+        "size": 13943,
+        "sha256": "c4f7065f59198eb216a87a65a6994fcf21543eeac576d23fe6f2a0d4014bc09c",
+        "md5": "a914581eb7111e855c04cd23a84a1d5b",
+        "url": "bundles/base/dlc_1124204100.ab"
+      },
+      {
+        "path": "bundles/base/dlc_1200766900.ab",
+        "size": 23577,
+        "sha256": "8046fef8a0e1e68267ef60205e844e08a7a32b453b2354bdb3a4650b099c0dc8",
+        "md5": "48c28f925e4e6d922765d31ee1857228",
+        "url": "bundles/base/dlc_1200766900.ab"
+      },
+      {
+        "path": "bundles/base/dlc_1268224400.ab",
+        "size": 32181,
+        "sha256": "6ab8088a218d49c5201e0ab54c0e5cf9fa2e55b1f1e3065c02708355b55da42d",
+        "md5": "722dfd89be25d03dde76a6dddf1f4ac8",
+        "url": "bundles/base/dlc_1268224400.ab"
+      },
+      {
+        "path": "bundles/base/dlc_1339100300.ab",
+        "size": 5060,
+        "sha256": "a3e001580dc66ac67c8456428fc14f6b20e79725efaef3ad6f741ac3dd0300e4",
+        "md5": "41e6f98ebb6a51086cee4d04d6a0aa97",
+        "url": "bundles/base/dlc_1339100300.ab"
+      },
+      {
+        "path": "bundles/base/dlc_1393036700.ab",
+        "size": 27620,
+        "sha256": "ace55bd2350e26e08856c9032975a9956f27d4ebfc3ada8200b22e2ea3b2a991",
+        "md5": "7b0f915e79c2f82982cfcc7dcaab00c2",
+        "url": "bundles/base/dlc_1393036700.ab"
+      }
+    ],
+    "ui": [
+      {
+        "path": "bundles/ui/dlc_1124169502.ab",
+        "size": 13807,
+        "sha256": "aa997ea5dfcbcfa7c4de0e73bfea2ca33ca2862e66e72986228b5011f012537e",
+        "md5": "e412cf1dde08463683609a3f510f654e",
+        "url": "bundles/ui/dlc_1124169502.ab"
+      },
+      {
+        "path": "bundles/ui/dlc_1124265602.ab",
+        "size": 13643,
+        "sha256": "e97aeb80798e1e082a7a5e14b1b9253e4d6de9903e06769edcc7ab6a068293e4",
+        "md5": "3c7552ed46b0d0941d864508599b78f6",
+        "url": "bundles/ui/dlc_1124265602.ab"
+      },
+      {
+        "path": "bundles/ui/dlc_1124322302.ab",
+        "size": 14228,
+        "sha256": "d05347e107338b48ecb385ece4f48724fe92998d2a3265e6dd529de3bb2aedee",
+        "md5": "5e9ac2b6ed25d21e7bc0fefc85191171",
+        "url": "bundles/ui/dlc_1124322302.ab"
+      },
+      {
+        "path": "bundles/ui/dlc_1339100302.ab",
+        "size": 5165,
+        "sha256": "a1754dbb30cdbb2f05f67ab34283a817a998fc453a1e1a808bb4a5d0e46cbc66",
+        "md5": "86dc81c6bdf82849bc310475454a8284",
+        "url": "bundles/ui/dlc_1339100302.ab"
+      },
+      {
+        "path": "bundles/ui/dlc_1354886002.ab",
+        "size": 6482,
+        "sha256": "9fece5be136cc71f4be0f582abef974c48b32f4f2a65e03f3ddc53c45cefe3fa",
+        "md5": "770a7d74aa44e1ce873dce87fd7cb8ab",
+        "url": "bundles/ui/dlc_1354886002.ab"
+      },
+      {
+        "path": "bundles/ui/dlc_1393036702.ab",
+        "size": 33872,
+        "sha256": "8c40bd2c144af1b7e06109ea777204be4a2955225cff658262ad517ba77b317c",
+        "md5": "1b1d3d12b3be12e790c8304ff982448c",
+        "url": "bundles/ui/dlc_1393036702.ab"
+      }
+    ],
+    "character": [
+      {
+        "path": "bundles/character/dlc_1124112804.ab",
+        "size": 13794,
+        "sha256": "b34e332b528ddbdcc7658b1573d742a42a3c0902d7e3fb4764cbecc832f7e994",
+        "md5": "ab76c475dfd00051ff1842a2cb7f6e30",
+        "url": "bundles/character/dlc_1124112804.ab"
+      },
+      {
+        "path": "bundles/character/dlc_1339100304.ab",
+        "size": 5026,
+        "sha256": "8405fe4774014b4bde4221b18784379f243135eafb223470fb89a65019620db6",
+        "md5": "44ef10e42796b4d56ed9fd87146fd2de",
+        "url": "bundles/character/dlc_1339100304.ab"
+      },
+      {
+        "path": "bundles/character/dlc_1354884204.ab",
+        "size": 10748,
+        "sha256": "543564c6884da258662c81244c7b8afb8d9c0bf2b8fe10f0c982123647b8535d",
+        "md5": "67eeea523dfcba525d8f0f6bba9a1f8d",
+        "url": "bundles/character/dlc_1354884204.ab"
+      },
+      {
+        "path": "bundles/character/dlc_1407188004.ab",
+        "size": 4706,
+        "sha256": "128957639ca0cc080cb5f44b10c875ac23be28aa80ed0e4f80a6c4a789eadfbb",
+        "md5": "9ac4e7fd9b81e89e43b75c0e7896e94c",
+        "url": "bundles/character/dlc_1407188004.ab"
+      },
+      {
+        "path": "bundles/character/dlc_1407188904.ab",
+        "size": 4744,
+        "sha256": "28f1ab967d5a7909eaca5e25ae051396b8b51226630a797d163861e07d80c3fa",
+        "md5": "6c36e83b14f1c05dc198391bd757f587",
+        "url": "bundles/character/dlc_1407188904.ab"
+      },
+      {
+        "path": "bundles/character/dlc_1521949004.ab",
+        "size": 7326,
+        "sha256": "9a5fe2b8130aa9e4ad0c114b93b991bc7936eb6fbcc038c26f9e37531a8fab37",
+        "md5": "93241508279ee91e6ec85ab64b4c9449",
+        "url": "bundles/character/dlc_1521949004.ab"
+      }
+    ],
+    "story": [
+      {
+        "path": "bundles/story/1612561607.ab",
+        "size": 31985,
+        "sha256": "b5acfe9210e5fba9637be7e098f0d2887accd43961bd2842e3e7209154445918",
+        "md5": "b186fb4f91f0ebd43b56074e08ea96d9",
+        "url": "bundles/story/1612561607.ab"
+      },
+      {
+        "path": "bundles/story/dlc_103641807.ab",
+        "size": 122356,
+        "sha256": "53b87d36f5cd80af9810f9d64589d19c34b7b3e86bacd421ebcfb3b89a4151ac",
+        "md5": "d44d5dc8abf0acc166d54db8c2670f37",
+        "url": "bundles/story/dlc_103641807.ab"
+      },
+      {
+        "path": "bundles/story/dlc_1124174307.ab",
+        "size": 12800,
+        "sha256": "ae1a754e6c46c97af46b90c581f25233fd184f9139b5214798f156a2483d2fa0",
+        "md5": "3af2c7d3d387a3adfc5bce9ecc160642",
+        "url": "bundles/story/dlc_1124174307.ab"
+      },
+      {
+        "path": "bundles/story/dlc_1124231007.ab",
+        "size": 13716,
+        "sha256": "5deae40241035dc472af849581b96f38ed74173cc26e75346312540edd0d825f",
+        "md5": "17f57cb032678cd578e1fc7c5aed7d2a",
+        "url": "bundles/story/dlc_1124231007.ab"
+      },
+      {
+        "path": "bundles/story/dlc_1200766807.ab",
+        "size": 23451,
+        "sha256": "de3a43bff700ee6eb636915b24567db8dfbbe61d1e733690a8bcf3f6db3d8f45",
+        "md5": "7ce7ff3f4455ca563932fa40053d6ebf",
+        "url": "bundles/story/dlc_1200766807.ab"
+      },
+      {
+        "path": "bundles/story/dlc_1407188007.ab",
+        "size": 4749,
+        "sha256": "ce9a4e6a7a39f4a693ca1636deffe9842eb1384b60070f971cd11461663daa11",
+        "md5": "3ae006a7658b3f0156728c71b12fb6f8",
+        "url": "bundles/story/dlc_1407188007.ab"
+      }
+    ],
+    "audio": [
+      {
+        "path": "bundles/audio/3377157309.ab",
+        "size": 34289,
+        "sha256": "915e8d04072579fa319a4c85d8d7636039fa393a39bb2cb16925c4efc19f039f",
+        "md5": "8dd54876f7e8c1665941fc00b0e50b5c",
+        "url": "bundles/audio/3377157309.ab"
+      },
+      {
+        "path": "bundles/audio/dlc_103641809.ab",
+        "size": 125072,
+        "sha256": "457f6cf4d6fc01cb80538a062d9965ca0fddadba57c03fa716b5b57cf10fdc97",
+        "md5": "897ede9aa5128a9a314f4dbf0c67037a",
+        "url": "bundles/audio/dlc_103641809.ab"
+      },
+      {
+        "path": "bundles/audio/dlc_1061538109.ab",
+        "size": 4626,
+        "sha256": "1d6a0f42094bbdd08a5210c4f9eee6603fa7db944c64b5202f5166ccbe341341",
+        "md5": "359885c66ab3c23c4de6c5a845779663",
+        "url": "bundles/audio/dlc_1061538109.ab"
+      },
+      {
+        "path": "bundles/audio/dlc_1124117609.ab",
+        "size": 13618,
+        "sha256": "c1c004952b473b801ce0039b231aea580277a7813d3020ddbacc10af8cf16d27",
+        "md5": "e9f01dbbffae83a2aedca531ce8f7209",
+        "url": "bundles/audio/dlc_1124117609.ab"
+      },
+      {
+        "path": "bundles/audio/dlc_12381909.ab",
+        "size": 227472,
+        "sha256": "443937a0bb971e54877a6efab64825919a9f0aa8f050fffe105af11b109480df",
+        "md5": "faadb314f4c033fd10b48d9024229458",
+        "url": "bundles/audio/dlc_12381909.ab"
+      },
+      {
+        "path": "bundles/audio/dlc_1268194609.ab",
+        "size": 31241,
+        "sha256": "e27b1a04c40085943a807dc6c08d969335284a1da20bbf3d9cba14bc7faa3242",
+        "md5": "d29cf43029072565e518e6e9afc49ef3",
+        "url": "bundles/audio/dlc_1268194609.ab"
+      }
+    ]
+  }
+}

@@ -47,7 +47,7 @@ func (c *ctx) wrap(h handler) http.HandlerFunc {
 }
 
 func (c *ctx) index(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprint(w, `{"service":"xinyue-online-admin","endpoints":["/admin/health","/admin/stats","/admin/accounts","/admin/templates","/admin/configs","/admin/config?name=","/admin/reply?func=","/admin/logs","/admin/reload"],"note":"管理网站插口已就绪；鉴权/写操作/数据库待接入"}`)
+	fmt.Fprint(w, `{"service":"xinyue-online-admin","endpoints":["/admin/health","/admin/stats","/admin/accounts","/admin/templates","/admin/configs","/admin/config?name=","/admin/reply?func=","/admin/logs","/admin/reload","/admin/bootstrap","/admin/bootstrap/reload"],"/bootstrap":"客户端启动拉取的运行时配置（免重装热接入）","note":"管理网站插口已就绪；/admin/bootstrap 可热改服务端地址/全活动/跳过教程等开关"}`)
 }
 
 func (c *ctx) health(w http.ResponseWriter, r *http.Request) {
