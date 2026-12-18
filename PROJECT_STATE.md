@@ -1,9 +1,9 @@
 # PROJECT_STATE — 新月同行联机版 / 玩家中心与运营后台
 
-> 更新：2026-12-18。Phase 0–4 主体已完成，站点已本地跑通并浏览器实测。
+> 更新：2026-12-18。Phase 0–4 主体已完成，站点与安卓启动器均已跑通并验证。
 
 ## 当前阶段
-Phase 5 交付中 — 管理网站已完成并验证，等待部署上线与用户签字。
+Phase 5 交付中 — 管理网站 + 安卓启动器（统一账号/选服）已完成并验证，等待部署上线与用户签字。
 
 ## 已确认决策（全程）
 - **底座**：`kinsenka626/GM` 前端克隆到 `/workspace/gm-base`，完全重写为双角色 SPA；后端用现有 Go 服务承载。
@@ -26,16 +26,20 @@ Phase 5 交付中 — 管理网站已完成并验证，等待部署上线与用�
 | 前端站点源码 | `/workspace/gm-base/src/`（5 玩家页 + 11 管理页） | 构建通过 |
 | 前端构建产物 | `/workspace/gm-base/dist/` | 浏览器实测通过 |
 | 本地一站式预览 | `serve_site.py`（静态+API反代，端口 8080） | 实测通过 |
+| 安卓启动器源码 | `client/app/src/main/java/.../`（Bootstrap/ApiClient/TokenStore/LauncherActivity + 选服 UI） | 编译通过 |
+| 安卓启动器 APK | `client/release/新月同行_启动器_v1.5.300-1.apk`（7MB，包名 com.firewick.xinyuelauncher） | assembleDebug 成功 |
 
 ## 验证结果
 - Go：`go build ./...` / `go vet ./...` 通过。
 - 端到端：18 项全绿（统一账号4 + 选服5 + 兑换码6 + 回归3）。
 - 前端：`npm run build` 成功；Playwright 实测登录分流、商城/后台渲染无破版、无 pageerror。
+- 客户端选服链路：13 项全绿（统一账号注册+token 互通、区服字段对齐、进入/换服、选中状态）。
+- 客户端编译：`gradle assembleDebug` BUILD SUCCESSFUL；修 `<queries>` 位置与链式赋值两处编译阻塞。
 
 ## 下一步（≤3）
-1. 部署：Go 后端上 Railway，前端 dist 上静态托管 + nginx 反代 API（见 `SITE_DELIVERY.md`）。
+1. **部署上线（需用户点头）**：Go 后端上 Railway，前端 dist 上静态托管 + nginx 反代 API（见 `SITE_DELIVERY.md`）。
 2. 生产安全：改默认管理员 root/root、设置 AUTH/PORTAL/ADMIN/ASSET 各 secret 环境变量。
-3. 客户端 APK 接入统一账号 + 选服界面 + 增量下载（Kotlin 骨架已在 `client/`）。
+3. 真机验证 APK：安装启动器 + 官方内核，走一遍选服→进游戏；内核侧邮件领取需实测。
 
 ## 环境事实（务必保留）
 - 团队调度工具（TeamCreate/SendMessage）在当前运行时不可用 → 主理人直接执行（已向用户说明降级）。

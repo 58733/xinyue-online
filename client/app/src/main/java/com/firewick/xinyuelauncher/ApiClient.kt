@@ -37,6 +37,12 @@ object ApiClient {
 
     data class AuthResult(val ok: Boolean, val token: String?, val message: String, val nickname: String?)
     data class RemotePackage(val path: String, val size: Long, val hash: String, val tag: String, val url: String)
+    data class ServerInfo(
+        val id: String, val name: String, val capacity: Int,
+        val players: Int, val status: String, val selected: Boolean
+    )
+    data class ServerList(val servers: List<ServerInfo>, val current: String)
+    data class EnterResult(val ok: Boolean, val name: String, val message: String)
 
     private fun post(path: String, body: String): Triple<Int, String, String?> {
         val req = Request.Builder()
@@ -46,6 +52,17 @@ object ApiClient {
         client.newCall(req).execute().use { resp ->
             val text = resp.body?.string() ?: ""
             return Triple(resp.code, text, null)
+        }
+    }
+
+    private fun postAuth(path: String, body: String, token: String): Pair<Int, String> {
+        val req = Request.Builder()
+            .url(serverBase.trimEnd('/') + path)
+            .header("Authorization", "Bearer $token")
+            .post(body.toRequestBody(jsonType))
+            .build()
+        client.newCall(req).execute().use { resp ->
+            return Pair(resp.code, resp.body?.string() ?: "")
         }
     }
 
@@ -99,6 +116,50 @@ object ApiClient {
                 .get().build()
             client.newCall(req).execute().use { it.code in 200..299 }
         } catch (e: Exception) { false }
+    }
+
+    /** 拉取区服列表（含实时人数与是否已选中）；token 与商城互通。 */
+    suspend fun fetchServers(token: String): ServerList = withContext(Dispatchers.IO) {
+        try {
+            val req = Request.Builder()
+                .url(serverBase.trimEnd('/') + "/portal/servers")
+                .header("Authorization", "Bearer $token")
+                .get().build()
+            client.newCall(req).execute().use { resp ->
+                val o = JSONObject(resp.body?.string() ?: "{}")
+                val arr = o.optJSONArray("servers")
+                val list = mutableListOf<ServerInfo>()
+                if (arr != null) for (i in 0 until arr.length()) {
+                    val s = arr.getJSONObject(i)
+                    list.add(ServerInfo(
+                        id = s.optString("id"), name = s.optString("name"),
+                        capacity = s.optInt("capacity"), players = s.optInt("players"),
+                        status = s.optString("status", "open"),
+                        selected = s.optBoolean("selected", false)
+                    ))
+                }
+                ServerList(list, o.optString("currentServer", ""))
+            }
+        } catch (e: Exception) {
+            ServerList(emptyList(), "")
+        }
+    }
+
+    /** 进入/切换区服；服务端校验人数上限。 */
+    suspend fun enterServer(token: String, serverId: String): EnterResult = withContext(Dispatchers.IO) {
+        try {
+            val body = JSONObject().put("serverId", serverId).toString()
+            val (code, text) = postAuth("/portal/server/enter", body, token)
+            val o = JSONObject(text)
+            if (code in 200..299) {
+                EnterResult(o.optBoolean("ok", true), o.optString("name", ""),
+                    o.optString("message", "已进入区服"))
+            } else {
+                EnterResult(false, "", o.optString("error", "进入失败($code)"))
+            }
+        } catch (e: Exception) {
+            EnterResult(false, "", "网络错误: ${e.message}")
+        }
     }
 
     /**

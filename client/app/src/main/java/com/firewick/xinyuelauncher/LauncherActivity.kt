@@ -37,6 +37,12 @@ class LauncherActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
     private lateinit var logo: ImageView
 
+    // 选服 UI
+    private lateinit var serverBox: LinearLayout
+    private lateinit var serverButtons: LinearLayout
+    private lateinit var btnChangeServer: Button
+    private var currentServer: Bootstrap.ServerSeed? = null
+
     private var isRegisterMode = false
     private var cfg: Bootstrap.Config? = null
     private var defaultTags = listOf("base", "ui", "character", "story", "audio")
@@ -145,11 +151,37 @@ class LauncherActivity : AppCompatActivity() {
         btnUpdate.setOnClickListener { startResourceUpdate() }
         root.addView(btnUpdate)
 
+        // ---- 区服选择：登录后显示，选服后才能进入游戏 ----
+        serverBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = 20 }
+        }
+        val serverTitle = TextView(this).apply {
+            text = getString(R.string.server_select_title)
+            textSize = 15f; setTextColor(Color.parseColor("#B84A10")); typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER; layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 10 }
+        }
+        serverBox.addView(serverTitle)
+        serverButtons = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        serverBox.addView(serverButtons)
+        btnChangeServer = Button(this).apply {
+            text = getString(R.string.server_change)
+            visibility = View.GONE
+            setBackgroundColor(Color.TRANSPARENT)
+            setTextColor(Color.parseColor("#666666"))
+            textSize = 12f
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = 4 }
+        }
+        btnChangeServer.setOnClickListener { loadServers(force = true) }
+        serverBox.addView(btnChangeServer)
+        root.addView(serverBox)
+
         btnStart = Button(this).apply {
             text = getString(R.string.btn_start_game); visibility = View.GONE
             setBackgroundColor(Color.parseColor("#2E7D32"))
             setTextColor(Color.WHITE)
-            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = 24 }
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = 20 }
         }
         btnStart.setOnClickListener { startGame() }
         root.addView(btnStart)
@@ -189,9 +221,14 @@ class LauncherActivity : AppCompatActivity() {
 
     private fun enterMaintenance(c: Bootstrap.Config) {
         val msg = c.maintenanceNote.ifBlank { "服务器维护中，请稍后再试" }
-        etUser.visibility = etPass.visibility = etNick.visibility = View.GONE
-        btnSubmit.visibility = btnToggle.visibility = View.GONE
-        btnUpdate.visibility = btnStart.visibility = View.GONE
+        etUser.visibility = View.GONE
+        etPass.visibility = View.GONE
+        etNick.visibility = View.GONE
+        btnSubmit.visibility = View.GONE
+        btnToggle.visibility = View.GONE
+        btnUpdate.visibility = View.GONE
+        btnStart.visibility = View.GONE
+        serverBox.visibility = View.GONE
         tvStatus.text = msg
     }
 
@@ -247,23 +284,120 @@ class LauncherActivity : AppCompatActivity() {
     }
 
     private fun showLoggedOut(msg: String? = null) {
-        etUser.visibility = etPass.visibility = View.VISIBLE
-        btnSubmit.visibility = btnToggle.visibility = View.VISIBLE
-        btnUpdate.visibility = btnStart.visibility = View.GONE
+        etUser.visibility = View.VISIBLE
+        etPass.visibility = View.VISIBLE
+        btnSubmit.visibility = View.VISIBLE
+        btnToggle.visibility = View.VISIBLE
+        btnUpdate.visibility = View.GONE
+        btnStart.visibility = View.GONE
+        serverBox.visibility = View.GONE
         etNick.visibility = if (isRegisterMode) View.VISIBLE else View.GONE
         if (msg != null) tvStatus.text = msg
     }
 
     private fun showLoggedIn() {
-        etUser.visibility = etPass.visibility = etNick.visibility = View.GONE
-        btnSubmit.visibility = btnToggle.visibility = View.GONE
-        btnUpdate.visibility = btnStart.visibility = View.VISIBLE
+        etUser.visibility = View.GONE
+        etPass.visibility = View.GONE
+        etNick.visibility = View.GONE
+        btnSubmit.visibility = View.GONE
+        btnToggle.visibility = View.GONE
+        btnUpdate.visibility = View.VISIBLE
+        serverBox.visibility = View.VISIBLE
+        // 进入游戏按钮：选服成功才显示，避免未选服直接进默认服。
+        btnStart.visibility = if (currentServer != null) View.VISIBLE else View.GONE
         val f = cfg?.features
         val flags = buildString {
             if (f?.allActivitiesOpen == true) append("全活动 ")
             if (f?.skipTutorial == true) append("跳过教程 ")
         }.trim()
-        tvStatus.text = "已登录: ${tokenStore.nickname ?: "玩家"}\n$flags\n资源目录: ${downloader.assetRoot.absolutePath}"
+        val serverLine = currentServer?.let { "区服: ${it.name}" } ?: "请先选择区服"
+        tvStatus.text = "已登录: ${tokenStore.nickname ?: "玩家"}\n$serverLine\n$flags"
+        // 拉取实时区服列表（人数/满员状态），失败则用 bootstrap 兜底种子渲染。
+        loadServers(force = false)
+    }
+
+    /**
+     * 拉取区服列表并渲染按钮。token 与商城互通（同一账号库）。
+     * 已绑定区服高亮；满员区服禁用；换服走服务端人数校验。
+     */
+    private fun loadServers(force: Boolean) {
+        val tok = tokenStore.token ?: return
+        if (force) tvStatus.text = "正在刷新区服…"
+        btnChangeServer.isEnabled = false
+        lifecycleScope.launch {
+            val list = ApiClient.fetchServers(tok)
+            val seeds = if (list.servers.isNotEmpty()) {
+                list.servers.map { Bootstrap.ServerSeed(it.id, it.name, it.capacity, it.status) }
+            } else {
+                cfg?.servers ?: emptyList()
+            }
+            // 恢复本地已绑定区服
+            val boundId = list.current.ifBlank { tokenStore.serverId ?: "" }
+            currentServer = seeds.firstOrNull { it.id == boundId }
+            renderServerButtons(seeds, boundId, list.servers)
+            btnChangeServer.isEnabled = true
+            btnStart.visibility = if (currentServer != null) View.VISIBLE else View.GONE
+            val serverLine = currentServer?.let { "区服: ${it.name}" } ?: "请先选择区服"
+            val f = cfg?.features
+            val flags = buildString {
+                if (f?.allActivitiesOpen == true) append("全活动 ")
+                if (f?.skipTutorial == true) append("跳过教程 ")
+            }.trim()
+            tvStatus.text = "已登录: ${tokenStore.nickname ?: "玩家"}\n$serverLine\n$flags"
+        }
+    }
+
+    private fun renderServerButtons(
+        seeds: List<Bootstrap.ServerSeed>,
+        boundId: String,
+        live: List<ApiClient.ServerInfo>
+    ) {
+        serverButtons.removeAllViews()
+        for (seed in seeds) {
+            val info = live.firstOrNull { it.id == seed.id }
+            val players = info?.players ?: 0
+            val full = seed.capacity > 0 && players >= seed.capacity || seed.status == "full"
+            val maintenance = seed.status == "maintenance"
+            val selected = seed.id == boundId
+            val label = buildString {
+                append(seed.name)
+                append("\n")
+                append(if (maintenance) "维护中" else if (full) "已满员" else "$players/${seed.capacity} 人")
+                if (selected) append(" · 当前")
+            }
+            val btn = Button(this).apply {
+                text = label
+                isEnabled = !full && !maintenance
+                if (selected) {
+                    setBackgroundColor(Color.parseColor("#B84A10"))
+                    setTextColor(Color.WHITE)
+                } else {
+                    setBackgroundColor(Color.parseColor("#2A2A2A"))
+                    setTextColor(Color.parseColor("#E8D8B8"))
+                }
+                textSize = 13f
+                layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = 6 }
+            }
+            btn.setOnClickListener { enterServer(seed) }
+            serverButtons.addView(btn)
+        }
+        btnChangeServer.visibility = if (boundId.isNotBlank()) View.VISIBLE else View.GONE
+    }
+
+    private fun enterServer(seed: Bootstrap.ServerSeed) {
+        val tok = tokenStore.token ?: return
+        tvStatus.text = "正在进入 ${seed.name}…"
+        lifecycleScope.launch {
+            val res = ApiClient.enterServer(tok, seed.id)
+            if (res.ok) {
+                tokenStore.saveServer(seed.id, res.name.ifBlank { seed.name })
+                currentServer = seed.copy(name = res.name.ifBlank { seed.name })
+                btnStart.visibility = View.VISIBLE
+                loadServers(force = false)
+            } else {
+                tvStatus.text = "进入失败: ${res.message}"
+            }
+        }
     }
 
     /** 按 tag 依次下载分包（服务端 /asset/next 调度，这里消费），带进度与校验。 */
@@ -321,10 +455,17 @@ class LauncherActivity : AppCompatActivity() {
             tvStatus.text = "未检测到游戏内核 ($pkg)\n请先安装官方内核 APK"
             return
         }
+        if (currentServer == null) {
+            tvStatus.text = "请先选择区服"
+            return
+        }
         val f = cfg?.features
         launch.putExtra("all_activities_open", f?.allActivitiesOpen ?: true)
         launch.putExtra("skip_tutorial", f?.skipTutorial ?: true)
         launch.putExtra("offline_server_base", ApiClient.serverBase)
+        // 区服信息传给内核（内核若识别则据此连对应逻辑服，不识别则安全忽略）。
+        launch.putExtra("server_id", currentServer!!.id)
+        launch.putExtra("server_name", currentServer!!.name)
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         startActivity(launch)
     }

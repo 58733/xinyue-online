@@ -26,11 +26,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- 声明游戏内核 Activity 的查询（Android 11+ 包可见性） -->
-        <queries>
-            <package android:name="com.firewick.p42offline" />
-            <package android:name="com.firewick.p42" />
-        </queries>
     </application>
+
+    <!-- 声明游戏内核包的可见性（Android 11+，必须是 manifest 直接子元素） -->
+    <queries>
+        <package android:name="com.firewick.p42offline" />
+        <package android:name="com.firewick.p42" />
+    </queries>
 </manifest>

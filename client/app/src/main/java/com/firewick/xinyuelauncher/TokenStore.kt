@@ -16,10 +16,23 @@ class TokenStore(context: Context) {
     val token: String? get() = prefs.getString(KEY_TOKEN, null)
     val nickname: String? get() = prefs.getString(KEY_NICK, null)
 
+    /** 选服状态：登录成功后绑定，换服时覆盖。 */
+    fun saveServer(id: String, name: String) {
+        prefs.edit()
+            .putString(KEY_SERVER_ID, id)
+            .putString(KEY_SERVER_NAME, name)
+            .apply()
+    }
+
+    val serverId: String? get() = prefs.getString(KEY_SERVER_ID, null)
+    val serverName: String? get() = prefs.getString(KEY_SERVER_NAME, null)
+
     fun clear() { prefs.edit().clear().apply() }
 
     companion object {
         private const val KEY_TOKEN = "token"
         private const val KEY_NICK = "nickname"
+        private const val KEY_SERVER_ID = "serverId"
+        private const val KEY_SERVER_NAME = "serverName"
     }
 }

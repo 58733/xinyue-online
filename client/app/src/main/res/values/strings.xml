@@ -16,4 +16,6 @@
     <string name="btn_start_game">进入游戏</string>
     <string name="btn_check_update">检查资源更新</string>
     <string name="btn_refresh_config">刷新配置</string>
+    <string name="server_select_title">选择区服</string>
+    <string name="server_change">更换区服</string>
 </resources>

@@ -4,3 +4,12 @@ data/
 /server
 *.local
 .env
+
+# Android 构建缓存/中间产物（交付 APK 在 client/release/ 保留）
+client/.gradle/
+client/local.properties
+client/app/build/intermediates/
+client/app/build/generated/
+client/app/build/tmp/
+client/app/build/kotlin/
+client/build/

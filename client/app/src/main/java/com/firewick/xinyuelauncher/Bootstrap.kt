@@ -21,6 +21,7 @@ import java.util.concurrent.TimeUnit
 object Bootstrap {
 
     data class Features(val allActivitiesOpen: Boolean, val skipTutorial: Boolean)
+    data class ServerSeed(val id: String, val name: String, val capacity: Int, val status: String)
 
     data class Config(
         val serverBase: String,
@@ -28,6 +29,7 @@ object Bootstrap {
         val adminBase: String,
         val gamePackage: String,
         val tags: List<String>,
+        val servers: List<ServerSeed>,
         val features: Features,
         val notice: String,
         val maintenance: Boolean,
@@ -89,10 +91,19 @@ object Bootstrap {
         return try {
             val root = JSONObject(json)
             val c = root.optJSONObject("config") ?: return null
-            val f = c.optJSONObject("features")
             val tags = mutableListOf<String>()
             c.optJSONArray("asset_tags")?.let { arr ->
                 for (i in 0 until arr.length()) arr.optString(i).takeIf { it.isNotBlank() }?.let { tags.add(it) }
+            }
+            val servers = mutableListOf<ServerSeed>()
+            c.optJSONArray("servers")?.let { arr ->
+                for (i in 0 until arr.length()) {
+                    val s = arr.optJSONObject(i) ?: continue
+                    servers.add(ServerSeed(
+                        s.optString("id"), s.optString("name"),
+                        s.optInt("capacity", 500), s.optString("status", "open")
+                    ))
+                }
             }
             Config(
                 serverBase = c.optString("server_base", BuildConfig.SERVER_BASE),
@@ -100,6 +111,7 @@ object Bootstrap {
                 adminBase = c.optString("admin_base", ""),
                 gamePackage = c.optString("game_package", BuildConfig.GAME_PACKAGE),
                 tags = if (tags.isEmpty()) listOf("base", "ui", "character", "story", "audio") else tags,
+                servers = if (servers.isEmpty()) defaultServers() else servers,
                 features = Features(
                     allActivitiesOpen = c.optBoolean("all_activities_open", true),
                     skipTutorial = c.optBoolean("skip_tutorial", true)
@@ -118,12 +130,19 @@ object Bootstrap {
         }
     }
 
+    private fun defaultServers(): List<ServerSeed> = listOf(
+        ServerSeed("s1", "新月一区 · 初鸣", 500, "open"),
+        ServerSeed("s2", "新月二区 · 潮涌", 500, "open"),
+        ServerSeed("s3", "新月三区 · 长明", 500, "open")
+    )
+
     private fun fromDefaults(): Config = Config(
         serverBase = BuildConfig.SERVER_BASE,
         assetCdnBase = BuildConfig.ASSET_CDN_BASE,
         adminBase = "",
         gamePackage = BuildConfig.GAME_PACKAGE,
         tags = listOf("base", "ui", "character", "story", "audio"),
+        servers = defaultServers(),
         features = Features(true, true),
         notice = "",
         maintenance = false,
